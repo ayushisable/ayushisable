@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quick Sort Visualizer</title>
+ 
+  <style>
+    * {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background-color: #f4f4f9;
+}
+
+h1 {
+  margin-bottom: 20px;
+}
+
+#array-container {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 5px;
+  margin-bottom: 20px;
+}
+
+.bar {
+  width: 30px;
+  background-color: lightblue;
+  margin: 0 2px;
+  border-radius: 5px;
+  transition: height 0.5s;
+}
+
+button {
+  padding: 10px 20px;
+  background-color: #007bff;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #0056b3;
+}
+
+  </style>
+</head>
+<body>
+  <h1>Quick Sort Visualizer</h1>
+  <div id="array-container">
+    <!-- The bars representing array elements will go here -->
+  </div>
+  <button id="start-btn">Start Sorting</button>
+  <script >
+    // Set up the array and visualization
+const arrayContainer = document.getElementById('array-container');
+let array = Array.from({ length: 20 }, () => Math.floor(Math.random() * 100) + 1);
+
+// Function to generate the bars
+function generateArray() {
+  arrayContainer.innerHTML = '';
+  array.forEach((value) => {
+    const bar = document.createElement('div');
+    bar.style.height = `${value * 3}px`;  // scale height for better visibility
+    bar.classList.add('bar');
+    arrayContainer.appendChild(bar);
+  });
+}
+
+// Quick Sort algorithm with visualization
+async function quickSort(arr, left = 0, right = arr.length - 1) {
+  if (left >= right) return;
+  
+  const pivotIndex = await partition(arr, left, right);
+  
+  await quickSort(arr, left, pivotIndex - 1);
+  await quickSort(arr, pivotIndex + 1, right);
+}
+
+// Partition function with visualization
+async function partition(arr, left, right) {
+  const pivot = arr[right];
+  let i = left - 1;
+
+  for (let j = left; j < right; j++) {
+    const bars = document.querySelectorAll('.bar');
+    // Highlight the current element and the pivot
+    bars[j].style.backgroundColor = 'orange';
+    bars[right].style.backgroundColor = 'red';
+    await sleep(100);  // Delay for visualization
+    
+    if (arr[j] < pivot) {
+      i++;
+      [arr[i], arr[j]] = [arr[j], arr[i]];  // Swap elements
+      
+      bars[i].style.height = `${arr[i] * 3}px`;
+      bars[j].style.height = `${arr[j] * 3}px`;
+    }
+    bars[j].style.backgroundColor = 'lightblue';  // Reset color
+  }
+
+  // Swap the pivot with the element at i+1
+  [arr[i + 1], arr[right]] = [arr[right], arr[i + 1]]; 
+  
+  // Update the bar heights
+  const bars = document.querySelectorAll('.bar');
+  bars[i + 1].style.height = `${arr[i + 1] * 3}px`;
+  bars[right].style.height = `${arr[right] * 3}px`;
+
+  bars[right].style.backgroundColor = 'lightblue';
+  bars[i + 1].style.backgroundColor = 'green';  // Mark the pivot as sorted
+  
+  await sleep(100);  // Delay for visualization
+  return i + 1;  // Return the pivot index
+}
+
+// Function to pause for a given time
+function sleep(ms) {
+  return new Promise(resolve => setTimeout(resolve, ms));
+}
+
+// Initialize the array and generate the visualization
+generateArray();
+
+// Add event listener to start button
+document.getElementById('start-btn').addEventListener('click', async () => {
+  const bars = document.querySelectorAll('.bar');
+  // Reset the colors
+  bars.forEach(bar => bar.style.backgroundColor = 'lightblue');
+  
+  // Start the Quick Sort algorithm
+  await quickSort(array);
+});
+
+  </script>
+</body>
+</html>
