@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div class="container">
+        <p class="para">Back ground color change  </p>
+    <button class="button1">start</button>
+    <button class="button2">stop</button>
+
+    </div>
+    <script>
+        const container = document.querySelector('.container');
+        const color = function(){
+            const ran1 = Math.floor(Math.random()*250);
+        const ran2 = Math.floor(Math.random()*250);
+        const ran3 = Math.floor(Math.random()*250);
+        document.body.style.background =`rgb(${ran1}, ${ran2}, ${ran3})`;
+
+        }
+        let Interval;
+      document.querySelector('.button1').addEventListener('click',function(){
+         Interval =setInterval(color,1000);
+      })
+      document.querySelector('.button2').addEventListener('click',function(){
+        clearInterval(Interval);
+      })
+    </script>
+</body>
+</html>

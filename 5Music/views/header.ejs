@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.1/css/all.min.css" integrity="sha512-KfkfwYDsLkIlwQp6LFnl8zNdLGxu9YAA1QvwINks4PhcElQSvqcyVLLD9aMhXd13uQjoXtEKNosOWaZqXgel0g==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<style>
+@keyframes scrollDown {
+  0% { top: -50px; }
+  100% { top: 100%; }
+}
+.animate-scroll-down {
+  animation: scrollDown 3s linear infinite;
+}
+</style>
+
+<body>
+  
+    <div class="w-full h-[70px] bg-blue-600 flex justify-between items-center px-6 text-white text-2xl">
+      
+      <!-- Left Section -->
+      <div class="flex items-center space-x-4">
+       
+          <img class="w-10 h-10 rounded-full animate-scroll-down relative" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTVokJKu7UGaeO2jUf4WzYlaPUXx-Fd1U2YHg&s" alt="logo">
+        
+      </div>
+
+      <!-- Search Bar -->
+    <form action="/home" method="get" class="flex items-center">
+      <input 
+        type="text" 
+        name="q" 
+        placeholder="Search songs..." 
+        class="px-3 py-1 rounded-md text-black"
+      />
+      <button type="submit" class="ml-2 bg-white text-blue-600 px-3 py-1 rounded-md">
+        <i class="fa-solid fa-search"></i>
+      </button>
+    </form>
+
+      <!-- Right Section -->
+      <div class="flex items-center space-x-6">
+        
+        <div class="relative group">
+          <a href="/home"><i class="fa-solid fa-house"></i></a>
+           <span class="absolute bottom-[-30px] left-1/2 opacity-0 group-hover:opacity-100
+        bg-black text-white text-sm px-2 py-1 rounded-md"
+        >home</span>
+        </div>
+        <div class="relative group">
+          <a href="/profile"><i class="fa-regular fa-circle-user"></i></a>
+        <span class="absolute bottom-[-30px] left-1/2 -translate-x-1/2 
+                     bg-black text-white text-sm px-2 py-1 rounded-md opacity-0 group-hover:opacity-100 
+                     transition duration-300 whitespace-nowrap">
+          Profile
+        </span>
+        </div>
+        
+       <div class="relative group">
+         <a href="/cart"><i class="fa-solid fa-music"></i></a>
+        <span class="absolute bottom-[-30px] left-1/2 opacity-0 group-hover:opacity-100
+        bg-black text-white text-sm px-2 py-1 rounded-md"
+        >playlist</span>
+       </div>
+
+
+       <div class="relative group">
+         <a href="/logout"> <i class="fa-solid fa-arrow-right-from-bracket"></i></a>
+        <span class="absolute bottom-[-30px] left-1/2 opacity-0 group-hover:opacity-100
+        bg-black text-white text-sm px-2 py-1 rounded-md"
+        >logout</span>
+       </div>
+      </div>
+
+    </div>
+  
+</body>
+
+</html>

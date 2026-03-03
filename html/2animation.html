@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>animation</title>
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+        }
+        .container{
+            background-color: bisque;
+            border: solid 2px black;
+            height: 100vh;
+            width: 100vw;
+
+        }
+        .box{
+            background-color: brown;
+            border: solid 2px yellow;
+            border-radius: 10px;
+            height: 80px;
+            width: 200px;
+            position: relative;
+            animation-name: rightmove;
+             /*animation-duration: 6s;
+            animation-iteration-count: 1;
+            animation-delay: 1s; */
+            /* animation-timing-function: cubic-bezier(2, -0.4, 1, 1); */
+            /* animation-timing-function: linear; */
+            /* animation-direction: alternate; */
+            /* animation-fill-mode: backwards; */
+            animation: 5s linear 1s infinite alternate none running rightmove ;
+        }
+        
+        @keyframes rightmove{
+          from{
+               top :0;
+               left: 0;
+          }
+          to{
+            top: 0;
+            left: 1350px;
+          }
+        }
+        .box1{
+            background-color: brown;
+            border: solid 2px yellow;
+            border-radius: 10px;
+            height: 80px;
+            width: 200px;
+            position: relative;
+            animation-name: rightmovedown;
+            animation: 5s linear 1s infinite alternate none running rightmovedown ;
+        }
+        @keyframes rightmovedown{
+          from{
+               top :530px;
+               left: 1350px;
+          }
+          to{
+            top: 530px;
+            left: 0px;
+          }
+        }
+        .circle{
+            background-color: brown;
+            border: solid 4px yellow;
+            border-radius: 50px;
+            height: 80px;
+            width: 80px;
+            position: relative;
+            animation-name: circle;
+            animation: 5s linear 1s infinite alternate none running circle ;
+        }
+        @keyframes circle{
+          0%{
+               top :1%;
+               left: 5%;
+          }
+          30%{
+               top :5%;
+               left: 90%;
+          }
+          60%{
+            top: 70%;
+            left: 10%;
+          }
+          100%{
+               top :5%;
+               left: 20%;
+          }
+          
+        }
+       
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="box">
+        </div>
+        <div class="box1">
+        </div>
+        <div class="circle">
+
+        </div>
+
+    </div>
+</body>
+</html>

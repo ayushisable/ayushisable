@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <p class="para">hello mam </p>
+    <button class="button1">start</button>
+    <button class="button2">stop</button>
+</body>
+  <script>
+     
+     const p = function(){
+        document.querySelector('.para')
+        .innerHTML="welcome";
+        console.log('iuc',Date.now())
+     }
+      const change = function(){
+        console.log('iub',Date.now())
+      };
+
+      let interwaliD;
+      const changeMe = function() {
+        interwaliD = setInterval(change,1000);}
+
+      //const removeChange =  function(){clearInterval(changeMe)}
+
+    document.querySelector('.button1').addEventListener('click',changeMe );
+    document.querySelector('.button2').addEventListener('click',function(){
+        clearInterval(interwaliD);
+    } );
+  </script> 
+</html>

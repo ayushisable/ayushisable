@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grid Area </title>
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body{
+            height: 100%;
+            width: 100%;
+        }
+        .container{
+            height: 100%;
+            width: 100%;
+            background-color: rgb(61, 57, 57);
+            padding: 4rem;
+            display: grid;
+            grid-template-areas:
+            "header header header"
+            "sidebar containt1 containt1"
+            "sidebar containt2 containt3"
+            "footer footer footer" ;
+        }
+        .item{
+            border: 2px solid rgb(182, 102, 153);
+            background-color: rgb(78, 78, 142);
+            color: white;
+            padding: 3rem;
+
+        }
+        #header{
+            grid-area: header;
+        }
+        #sidebar{
+            grid-area: sidebar;
+        }
+        #containt1{
+            grid-area: containt1;
+        }
+        #containt2{
+            grid-area: containt2;
+        }
+        #containt3{
+            grid-area: containt3;
+        }
+        #footer{
+            grid-area: footer;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="item" id="header">header</div>
+        <div class="item" id="sidebar">sidebar</div>
+        <div class="item" id="containt1">containt1</div>
+        <div class="item" id="containt2">containt2</div>
+        <div class="item" id="containt3">containt3</div>
+        <div class="item" id="footer">footer</div>
+    </div>
+</body>
+</html>

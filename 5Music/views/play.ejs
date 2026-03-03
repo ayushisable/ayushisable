@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+     <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+
+<style>
+  .audio-transparent {
+    background-color: transparent;
+    border: none;
+  }
+
+  /* Optional: remove box shadow or outline */
+  .audio-transparent::-webkit-media-controls-panel {
+    background-color: transparent !important;
+  }
+
+  .audio-transparent::-webkit-media-controls-enclosure {
+    background-color: transparent !important;
+  }
+
+  .audio-transparent::-webkit-media-controls {
+    background-color: transparent !important;
+  }
+
+   @keyframes pulseGlow {
+      0% {
+        box-shadow: 0 0 10px rgba(0, 255, 150, 0.3);
+      }
+      50% {
+        box-shadow: 0 0 30px rgba(0, 255, 150, 0.6);
+      }
+      100% {
+        box-shadow: 0 0 10px rgba(0, 255, 150, 0.3);
+      }
+    }
+
+    .glow {
+      animation: pulseGlow 2s infinite;
+    }
+</style>
+<body>
+    
+   <div class="bg-zinc-900 h-screen w-full flex items-center justify-center hover:hover:scale-100 transition-transform ">
+     <div class="absolute w-[520px] h-[520px] rounded-full glow z-0">
+         <div class="bg-blue-600 h-[500px] w-[500px]">
+     <img class="h-[450px] w-[500px]" 
+     src="data:image/jpeg;base64,<%=image.toString('base64')%>" alt="cover image" >
+
+        <audio controls autoplay class="w-full audio-transparent">
+        <source src="/music/<%= song%>.mp3" type="audio/mpeg">
+        </audio>
+      </div>
+     </div>
+   </div>
+ <a href="/home" class="absolute top-6 z-20 bg-opacity-20 hover:bg-opacity-50 text-white
+ px-4 py-2  rounded-full border-3">⬅ Back </a>
+
+</body>
+</html>

@@ -1,0 +1,20 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body>
+     <div class="main w-full min-h-screen bg-zinc-900 p-10 text-white">
+        <a class="text-blue-400 inline-block mb-10" href="/">Go back home</a>      
+         <form action="/edit" method="post">
+            <input class=" block w-1/4 rounded-md outline-none  px-5 py-2 text-zinc-600 bg-zinc-800 " disabled="true" type="text" placeholder="Previous Name" name="previous" value="<%= filename%>">
+            <input class="my-5 block w-1/4 rounded-md outline-none px-5 py-2 bg-zinc-800 resize-none " placeholder="New name " name="new">
+            <input class=" rounded-md bg-yellow-600 p-2 active:scale-90" type="submit" value="Update name">
+         </form>
+     </div>
+</body>
+</html>

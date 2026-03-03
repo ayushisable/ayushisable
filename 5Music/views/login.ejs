@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+     <style>
+    body::before {
+      content: "♪ ♫ ♩ ♬";
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      font-size: 5rem;
+      color: rgba(255, 255, 255, 0.05);
+      animation: floatNotes 15s linear infinite;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    @keyframes floatNotes {
+      0% { transform: translateY(0) rotate(0deg); }
+      100% { transform: translateY(-100vh) rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+  
+
+    <div class="w-full min-h-screen bg-zinc-900 overflow-auto text-white  ">
+      
+      <% if (locals.success && success.length > 0) { %>
+  <div class=" ml-10 bg-green-500 text-white px-4 py-2 rounded w-1/">
+    <%= success %>
+  </div>
+<% } %>
+
+<% if (error && error.length > 0) { %>
+  <div class="  bg-red-500 text-white px-4 py-2 rounded w-1/4 ">
+    <%= error %>
+  </div>
+<% } %>
+      
+      <div class="text-4xl m-10  w-full flex items-center justify-center flex-col">   
+         <img  class="w-15 h-15 rounded-full border-3 border-blue-500" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTVokJKu7UGaeO2jUf4WzYlaPUXx-Fd1U2YHg&s" alt="">
+        <h1 class="">Music</h1>
+      <h2 class="text-xl text-blue-500 text-tight shadow-md mb-10  "> gaana sunoo to dil se</h2>
+      <h1 class="p-1" >Login</h1>
+      
+      </div>
+      <div class="flex items-center justify-center ">
+        <div class="  ml-10 border-1 flex w-100 h-80 justify-center items-center flex-col shadow-[0_0_10px_#3b82f6] (blue-400) ">
+        <form action="/login" method="POST">
+          <div class="flex flex-col gap-5 m-5 " >
+            <input class="border-1 p-1 rounded-full m-2" type="email" placeholder="email" name="email">
+            <input class="border-1 p-1 rounded-full m-2" type="password" placeholder="password" name="password">
+
+            <button type="submit" class="bg-green-500 rounded-lg p-1 m-2" >login</button>
+          </div>
+        </form>
+        
+        <a  class="underline text-tight text-zinc-500 hover:text-blue-500" href="/signin">don't have account</a> 
+      </div>
+      </div>
+    </div>
+    
+</body>
+</html>

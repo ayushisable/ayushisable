@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grid for responsive
+    </title>
+    <style>
+        body{
+            margin: 0;
+            padding: 0;
+        }
+        .main_container{
+            height: 100%;
+            width: 100%;
+            background-color: black;
+            display: grid;
+            gap: 1rem;
+            grid-template-columns: repeat(auto-fit,minmax(350px,400px));
+        }
+        .item{
+            border: 2px solid rgb(90, 73, 73);
+            padding: 2rem;
+            color: white;
+            
+        }
+    </style>
+</head>
+<body>
+    <div class="main_container">
+        <div class="item">A</div>
+        <div class="item">B</div>
+        <div class="item">C</div>
+        <div class="item">D</div>
+        <div class="item">E</div>
+        <div class="item">F</div>
+        <div class="item">G</div>
+        <div class="item">H</div>
+    </div>
+</body>
+</html>

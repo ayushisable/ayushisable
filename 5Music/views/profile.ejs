@@ -1,0 +1,38 @@
+<%- include('header')%>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<style>
+    .large1:hover{
+   background-color: rgba(80, 76, 76, 0.6); /* 0.6 = 60% opaque */
+   transform: scale(1.03);
+   font-size: larger; /* Increases size on hover */
+
+    }
+</style>
+<body>
+    <div class="w-full min-h-screen bg-zinc-900 text-white flex flex-col gap-3">
+        <div class="  px-7 flex items-center  mt-4 h-16 bg-zinc-700   large1">
+          <span class="px-2">Username : </span>  <%= (user.username)%>
+        </div>
+        <div class="px-7 flex items-center w-full h-16 bg-zinc-700  large1">
+            <span class="px-2">Name : </span>  <%= (user.name)%>
+        </div>
+        <div class="px-7 flex items-center w-full h-16 bg-zinc-700  large1">
+            <span class="px-2">Email : </span>  <%= (user.email)%>
+        </div>
+         <div class="px-7 flex items-center w-full h-16 bg-zinc-700  large1">
+            <span class="px-2">Song in playlist : </span>  <%= (user.cart.length)%>
+        </div>
+         <div class="px-7 flex items-center w-full h-16 bg-zinc-700  large1">
+            <span class="px-2">Age : </span>  <%= (user.age)%>
+        </div>
+    </div>
+
+</body>
+</html>
